@@ -1,5 +1,5 @@
 // Parses Telegram Web Push (token_type = 10) JSON payloads into human-readable notifications
-// and constructs `tg://` deep links that open directly in GhostGram on iOS.
+// and constructs `ghostgram://` deep links that open directly in GhostGram on iOS.
 
 const LOC_KEY_FALLBACKS = {
   MESSAGE_TEXT: 'Новое сообщение',
@@ -26,24 +26,24 @@ const LOC_KEY_FALLBACKS = {
 
 export function buildTelegramDeepLink(custom) {
   if (!custom || typeof custom !== 'object') {
-    return 'tg://';
+    return 'ghostgram://';
   }
   const msgId = custom.msg_id ? String(custom.msg_id) : null;
   if (custom.channel_id) {
     const cid = String(custom.channel_id).replace(/^-100/, '');
-    return msgId ? `tg://privatepost?channel=${cid}&post=${msgId}` : `tg://openmessage?chat_id=${cid}`;
+    return msgId ? `ghostgram://privatepost?channel=${cid}&post=${msgId}` : `ghostgram://openmessage?chat_id=${cid}`;
   }
   if (custom.chat_id) {
     const cid = String(custom.chat_id).replace(/^-/, '');
-    return `tg://openmessage?chat_id=${cid}`;
+    return `ghostgram://openmessage?chat_id=${cid}`;
   }
   if (custom.from_id) {
-    return `tg://openmessage?user_id=${String(custom.from_id)}`;
+    return `ghostgram://openmessage?user_id=${String(custom.from_id)}`;
   }
   if (custom.peer_id) {
-    return `tg://openmessage?user_id=${String(custom.peer_id)}`;
+    return `ghostgram://openmessage?user_id=${String(custom.peer_id)}`;
   }
-  return 'tg://';
+  return 'ghostgram://';
 }
 
 export function parseTelegramWebPush(rawText, options = {}) {
@@ -54,7 +54,7 @@ export function parseTelegramWebPush(rawText, options = {}) {
       title: 'GhostGram',
       subtitle: '',
       body: 'Новое сообщение',
-      deepLink: 'tg://',
+      deepLink: 'ghostgram://',
       muted: false,
       silentDrop: false,
     };
@@ -68,7 +68,7 @@ export function parseTelegramWebPush(rawText, options = {}) {
       title: 'GhostGram',
       subtitle: '',
       body: hidePreview ? 'Новое сообщение' : String(rawText).slice(0, 300),
-      deepLink: 'tg://',
+      deepLink: 'ghostgram://',
       muted: false,
       silentDrop: false,
     };
@@ -84,7 +84,7 @@ export function parseTelegramWebPush(rawText, options = {}) {
       title: '',
       subtitle: '',
       body: '',
-      deepLink: 'tg://',
+      deepLink: 'ghostgram://',
       muted: true,
       silentDrop: true,
     };
