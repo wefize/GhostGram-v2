@@ -1,4 +1,4 @@
-name = "ghostgram-v2-push-relay"
+name = "ghostgram-v2"
 main = "src/worker.mjs"
 compatibility_date = "2025-11-01"
 
@@ -7,7 +7,7 @@ compatibility_date = "2025-11-01"
 # and paste its id below before running `npx wrangler deploy`.
 [[kv_namespaces]]
 binding = "CHANNELS"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "c7959045990a4403bccb1fc16179ac0f"
 
 # Optional: set an auth secret so only your GhostGram app can call /register and /test:
 #   npx wrangler secret put RELAY_SECRET
